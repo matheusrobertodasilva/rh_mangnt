@@ -4,7 +4,7 @@
 
 >>> - testar a rota inicial como sendo a página de login
 >>> - testar a rota de recuperação de senha 
-- testar processo de login com sucesso para o perfil de admin
+>>> - testar processo de login com sucesso para o perfil de admin
 - testar processo de login com sucesso para o perfil de th
 - testar processo de login com sucesso para o perfil de colaborador
 
