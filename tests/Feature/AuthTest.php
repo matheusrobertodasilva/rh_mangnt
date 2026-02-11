@@ -85,6 +85,7 @@ it('test if an colaborator user can login with success', function(){
 
 });
 
+
 function addAdminUser(){
     // create admin user
     User::insert([
