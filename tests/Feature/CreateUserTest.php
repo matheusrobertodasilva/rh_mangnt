@@ -48,6 +48,49 @@ it('tests if an admin can insert a new RH user',function(){
 
 });
 
+it('tests if an rh user can insert a new colaborator user',function(){
+
+    // criar user rh
+    addRhUser();
+
+    // criar os departamentos
+    addDepartment('Administração');
+    addDepartment('Recursos Humanos');
+    addDepartment('Armazém');
+
+    // login com o rh
+    $result = $this->post('/login', [
+        'email' => 'rh1@rhmangnt.com',
+        'password' => 'Aa123456'
+    ]);
+
+    // verifica se o login foi feito com sucesso
+    expect(auth()->user()->role)->toBe('rh');
+
+    // verifica se o rh consegue adcionar user de rh
+    $result = $this->post('/rh-users/management/create-colaborator',[
+        'name' => 'Colaborator 1',
+        'email' => 'colaborator1@gmail.com',
+        'select_department' => '3',
+        'address' => 'Rua 2',
+        'zip_code' => '1234-000',
+        'city' => 'City 2',
+        'phone' => '123456789',
+        'salary' => '1000.00',
+        'admission_date' => '2021-01-10',
+        'role' => 'colaborator',
+        'permissions' => '["colaborator"]',
+
+    ]);
+
+    // verifica se o user rh foi inserido com sucesso
+    // $this->assertDatabaseHas('users', [
+    //     'email' => 'colaborator1@gmail.com',
+    // ]);
+    expect(User::where('email','colaborator1@gmail.com')->exists())->toBeTrue();
+
+});
+
 function addDepartment($name){
     Department::insert([
         'name' => $name,
