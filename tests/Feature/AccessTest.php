@@ -22,3 +22,15 @@ it('tests if is not possible to access the home page without logged user', funct
     expect($this->get('/home')->status())->not()->toBe(200);
 
 });
+
+it('tests if user logged in can access to the login page', function(){
+
+    // adcionar admin a base de dados
+    addAdminUser();
+
+    // verifica se esta logado
+    auth()->loginUsingId(1);
+
+    expect($this->get('/login')->status())->not()->toBe(200);
+
+});
