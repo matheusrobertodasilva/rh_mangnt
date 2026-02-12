@@ -12,3 +12,13 @@ it('testes is an admin user can see the RH users page',function(){
     expect($this->get('/rh-users')->status())->toBe(200);
 
 });
+
+it('tests if is not possible to access the home page without logged user', function(){
+
+    // verifica se é possivel aceder à home page
+    expect($this->get('/home')->status())->toBe(302);
+
+    // ou
+    expect($this->get('/home')->status())->not()->toBe(200);
+
+});
