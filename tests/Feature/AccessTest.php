@@ -28,9 +28,21 @@ it('tests if user logged in can access to the login page', function(){
     // adcionar admin a base de dados
     addAdminUser();
 
-    // verifica se esta logado
+    // login automático
     auth()->loginUsingId(1);
 
     expect($this->get('/login')->status())->not()->toBe(200);
+
+});
+
+it('tests if user logged in can access to the recover password page', function(){
+
+    // adcionar admin a base de dados
+    addAdminUser();
+
+    // login automático
+    auth()->loginUsingId(1);
+
+    expect($this->get('/forgot-password')->status())->not()->toBe(200);
 
 });
