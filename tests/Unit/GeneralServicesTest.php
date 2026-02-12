@@ -23,3 +23,12 @@ it('tests if the salary is not grather than a specific amount',function(){
 
     expect($result)->toBeFalse();
 });
+
+it('tests if the phrase is created correctly',function(){
+    $name = "Matheus Roberto";
+    $salary = 1000;
+
+    $result = GeneralServices::createPhraseWithNameAndSalary($name, $salary);
+
+    expect($result)->toBe('O salario do(a) Matheus Roberto é 1000$');
+});
