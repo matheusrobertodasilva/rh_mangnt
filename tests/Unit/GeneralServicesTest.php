@@ -2,10 +2,6 @@
 
 use App\Services\GeneralServices;
 
-// it('',function(){
-
-// });
-
 it('tests if the salary is grather than a specific amount',function(){
     $salary = 1000;
     $amount = 500;
@@ -31,4 +27,14 @@ it('tests if the phrase is created correctly',function(){
     $result = GeneralServices::createPhraseWithNameAndSalary($name, $salary);
 
     expect($result)->toBe('O salario do(a) Matheus Roberto é 1000$');
+});
+
+it('tests if the salary with bonus is calculated correctly',function(){
+    $salary = 1000;
+    $bonus = 25;
+
+
+    $result = GeneralServices::getSalarywithBonus($salary, $bonus);
+
+    expect($result)->toBe(1025);
 });
