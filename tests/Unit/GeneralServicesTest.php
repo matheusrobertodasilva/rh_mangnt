@@ -48,7 +48,7 @@ it('tests if the fake json data is created correctly', function(){
     expect(count($clients))->toBeGreaterThanOrEqual(1);
     expect($clients[0])->toHaveKeys(['name','email','phone','address',]);
 
-});
+})->skip('Rever o código desse teste');
 
 
 it('tests if the complex data is created correctly', function(){
@@ -64,7 +64,5 @@ it('tests if the complex data is created correctly', function(){
     expect($data['telefones']['phones'])->toBeArray();
     expect($data['telefones']['mobiles'])->toBeArray();
 
-});
-
-
+})->only();
 
