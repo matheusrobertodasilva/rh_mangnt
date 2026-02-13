@@ -38,3 +38,16 @@ it('tests if the salary with bonus is calculated correctly',function(){
 
     expect($result)->toBe(1025);
 });
+
+it('tests if the fake json data is created correctly', function(){
+
+    $results = GeneralServices::fakeDataInJson();
+
+    $clients = json_decode($results, true);
+
+    expect(count($clients))->toBeGreaterThanOrEqual(1);
+    expect($clients[0])->toHaveKeys(['name','email','phone','address',]);
+
+});
+
+
